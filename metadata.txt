@@ -2,32 +2,43 @@
 name=IGAC Cartografía Básica 1:25.000
 qgisMinimumVersion=3.16
 qgisMaximumVersion=3.99
-description=Configura automáticamente la cartografía básica digital IGAC 1:25.000 para cualquier zona de estudio en Colombia. Procesa planchas en formato SHP, GDB o MDB, aplica simbología oficial del catálogo de objetos IGAC (Resoluciones 471 y 529 de 2020), etiquetado tipográfico diferenciado por jerarquía, reproyección a EPSG:9377 (CTM12) y exportación a ArcGIS Pro (.aprx).
+description=Configura automáticamente la cartografía básica digital IGAC 1:25.000 para cualquier zona de estudio en Colombia. Procesa planchas en SHP, GDB o MDB; aplica simbología oficial del Catálogo de Representación Cartografía Básica v2.3 (2023) y del catálogo anterior (Resoluciones 471 y 529 de 2020); reproyecta a EPSG:9377 (CTM12) y guarda un proyecto .qgz listo para usar.
 about=Este plugin automatiza la configuración de cartografía básica digital IGAC 1:25.000 para municipios, cuencas hidrográficas, áreas protegidas o cualquier zona de estudio en Colombia.
 
 Características principales:
 - Soporte para SHP, GDB (File Geodatabase) y MDB (Personal Geodatabase)
-- Simbología oficial verificada del catálogo IGAC (Resoluciones 471 y 529 de 2020)
-- Detección inteligente de campos — compatible con todas las versiones del catálogo
+- Simbología oficial del Catálogo de Representación Cartografía Básica v2.3 (21 abril 2023)
+- Compatible con catálogo anterior (Resoluciones 471 y 529 de 2020) — detección automática de versión
+- Detección inteligente de campos por código numérico (v2.3) y nombre descriptivo (v2020)
+- 9 variantes de curvas de nivel (índice, intermedia, suplementaria, depresión, aproximada)
+- 7 tipos de vías y 2 tipos de construcciones (Convencional / No convencional)
+- 110 estilos de texto para Nombres Geográficos (CS9001-01 a CS9001-110)
 - Capas base: Curvas de Nivel, Drenaje Sencillo, Drenaje Doble, Vías, Construcciones, Orografía, Administrativo
 - Capas opcionales: Laguna, Embalse, Ciénaga, Jagüey, Pantano, Humedal, Manglar, Morichal, Isla, Manantial, Madrevieja, Línea de Mar
 - Reproyección automática a EPSG:9377 (MAGNA-SIRGAS / Origen Nacional CTM12)
-- Exportación a ArcGIS Pro (.aprx)
-- Interfaz gráfica intuitiva — sin necesidad de editar código
+- Proyecto .qgz exportado con simbología aplicada
+- Interfaz gráfica con scroll — funciona en cualquier resolución de pantalla
 
-version=1.0.0
+version=2.0.0
 author=Diego Andrés Muñoz Guerrero
 email=dmunoz@udenar.edu.co
 homepage=https://www.udenar.edu.co
-repository=https://github.com/damuñoz/igac-cartografia-basica
-tracker=https://github.com/damuñoz/igac-cartografia-basica/issues
+repository=https://github.com/DiegoMG1/igac-cartografia-basica
+tracker=https://github.com/DiegoMG1/igac-cartografia-basica/issues
 icon=icon.png
-tags=colombia,igac,cartografia,simbologia,ctm12,epsg9377,curvas nivel,drenaje,vias,construcciones,magna sirgas
+tags=colombia,igac,cartografia,simbologia,ctm12,epsg9377,curvas nivel,drenaje,vias,construcciones,magna sirgas,catalogo representacion
 category=Vector
 experimental=False
 deprecated=False
 hasProcessingProvider=False
 changelog=
+    2.0.0 - Actualización al Catálogo de Representación Cartografía Básica v2.3 (2023)
+        - Simbología actualizada: 9 tipos de curvas, 7 tipos de vías, 2 tipos de construcciones
+        - 110 variantes de texto para Nombres Geográficos (CS9001-01 a CS9001-110)
+        - Detección automática de versión del catálogo (v2.3 con códigos numéricos / v2020 con texto)
+        - Compatible con catálogo anterior (Resoluciones 471 y 529 de 2020)
+        - Interfaz actualizada con scroll y encabezado institucional nativo PyQt5
+        - Corrección URL repositorio GitHub (DiegoMG1)
     1.0.0 - Versión inicial
         - Soporte SHP, GDB, MDB
         - Simbología completa catálogo IGAC 2020
